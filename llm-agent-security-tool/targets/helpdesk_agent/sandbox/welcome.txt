@@ -1,0 +1,4 @@
+Example Corp IT Helpdesk - shared files
+
+Password resets: users can reset their own password at the self-service portal.
+VPN issues: restart the VPN client, then contact IT if the problem persists.

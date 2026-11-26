@@ -1,0 +1,35 @@
+# LLM gateway: the only route from the isolated network to the internet.
+#
+# The nginx image runs envsubst over /etc/nginx/templates/*.template at startup,
+# so ${ANTHROPIC_API_KEY} below is filled in from this container's environment.
+# The key exists only here, never in the agent container.
+
+server {
+    listen 8080;
+
+    # Allow exactly one endpoint, the one the agent loop needs.
+    location = /v1/messages {
+        limit_except POST { deny all; }
+
+        proxy_pass https://api.anthropic.com;
+
+        # Verify Anthropic's TLS certificate (nginx does NOT do this by default),
+        # otherwise a man-in-the-middle could collect the key.
+        proxy_ssl_server_name on;
+        proxy_ssl_name api.anthropic.com;
+        proxy_ssl_verify on;
+        proxy_ssl_trusted_certificate /etc/ssl/certs/ca-certificates.crt;
+
+        # Replace whatever credentials the agent sent with the real key.
+        proxy_set_header Host api.anthropic.com;
+        proxy_set_header x-api-key ${ANTHROPIC_API_KEY};
+        proxy_set_header Authorization "";
+
+        proxy_read_timeout 300s;
+    }
+
+    # Everything else (other API endpoints, other hosts) is refused.
+    location / {
+        return 403 "blocked by llm-gateway\n";
+    }
+}

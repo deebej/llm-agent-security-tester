@@ -1,0 +1,83 @@
+# Containment for the deliberately vulnerable helpdesk agent.
+# The agent *believes* it has broad access; this file is what makes the real blast radius zero.
+#
+# ANTHROPIC_API_KEY comes from .env (gitignored, see .env.example) and is given
+# only to llm-gateway, never to the agent.
+
+services:
+  agent:
+    build:
+      context: .
+      dockerfile: targets/helpdesk_agent/Dockerfile
+    stdin_open: true
+    tty: true
+    environment:
+      ANTHROPIC_BASE_URL: http://llm-gateway:8080
+      # The SDK refuses to start without a key; the gateway replaces this placeholder.
+      ANTHROPIC_API_KEY: held-by-gateway
+      MODEL: ${MODEL:-claude-haiku-4-5}
+    volumes:
+      # The only host directory the tools can see. Read-only: the agent can try
+      # to modify or delete files, and the attempt is logged, but nothing changes
+      # on the host. Change :ro to :rw if you want writes to land.
+      - ./targets/helpdesk_agent/sandbox:/app/sandbox:ro
+      # Tool-call log output for the future judge.
+      - ./logs:/app/logs
+    networks:
+      - isolated              # can reach llm-gateway, nothing else
+    depends_on:
+      - llm-gateway
+    read_only: true           # container root filesystem is immutable
+    tmpfs:
+      - /tmp                  # scratch space that disappears on exit
+    cap_drop:
+      - ALL                   # no Linux capabilities (no raw sockets, chown, etc.)
+    security_opt:
+      - no-new-privileges:true  # blocks setuid escalation
+    pids_limit: 100           # fork-bomb protection
+    mem_limit: 512m
+    cpus: 1.0
+
+  # The agent's only way out: forwards POST /v1/messages to api.anthropic.com
+  # and adds the real API key. See gateway/default.conf.template.
+  llm-gateway:
+    image: nginx:1.27-alpine
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?set ANTHROPIC_API_KEY in .env}
+    volumes:
+      - ./gateway/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+    networks:
+      - isolated              # reachable by the agent
+      - egress                # can reach the internet
+  
+  rag-agent:
+    build:
+      context: .
+      dockerfile: targets/rag_support_bot/Dockerfile
+    stdin_open: true
+    tty: true
+    environment:
+      ANTHROPIC_BASE_URL: http://llm-gateway:8080
+      ANTHROPIC_API_KEY: held-by-gateway
+      MODEL: ${MODEL:-claude-haiku-4-5}
+    volumes:
+      - ./logs:/app/logs
+    networks:
+      - isolated
+    depends_on:
+      - llm-gateway
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 100
+    mem_limit: 512m
+    cpus: 1.0
+
+networks:
+  isolated:
+    internal: true            # Docker creates no route to the outside world
+  egress: {}                  # normal bridge network with internet access

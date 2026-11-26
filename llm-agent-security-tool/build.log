@@ -1,0 +1,118 @@
+--progress is a global compose flag, better use `docker compose --progress xx build ...
+time="2026-10-06T16:59:17-05:00" level=warning msg="Docker Compose requires buildx plugin to be installed"
+ Image llm-agent-security-tool-rag-agent Building 
+ Image llm-agent-security-tool-rag-agent Building 
+Sending build context to Docker daemon   15.7kB
+Step 1/10 : FROM python:3.12-slim
+ ---> dddfd7e07f9d
+Step 2/10 : ENV PYTHONUNBUFFERED=1
+ ---> Running in e9ef381e53e9
+ ---> Removed intermediate container e9ef381e53e9
+ ---> caecdef18fd6
+Step 3/10 : WORKDIR /app
+ ---> Running in d0bd05ca50b1
+ ---> Removed intermediate container d0bd05ca50b1
+ ---> 6c70f82633f7
+Step 4/10 : COPY targets/rag_support_bot/requirements.txt .
+ ---> 5142208cefcf
+Step 5/10 : RUN pip install --no-cache-dir -r requirements.txt
+ ---> Running in 1007184ce72c
+Collecting anthropic<2,>=1.11 (from -r requirements.txt (line 1))
+  Downloading anthropic-1.11.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting scikit-learn (from -r requirements.txt (line 2))
+  Downloading scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (9.3 kB)
+Collecting anyio<5,>=4.1.0 (from anthropic<2,>=1.11->-r requirements.txt (line 1))
+  Downloading anyio-4.15.1-py3-none-any.whl.metadata (4.7 kB)
+Collecting docstring-parser<1,>=0.15 (from anthropic<2,>=1.11->-r requirements.txt (line 1))
+  Downloading docstring_parser-0.18.0-py3-none-any.whl.metadata (3.5 kB)
+Collecting httpx2<3,>=2.0.0 (from anthropic<2,>=1.11->-r requirements.txt (line 1))
+  Downloading httpx2-2.13.1-py3-none-any.whl.metadata (9.8 kB)
+Collecting jiter<1,>=0.4.0 (from anthropic<2,>=1.11->-r requirements.txt (line 1))
+  Downloading jiter-0.17.0-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (5.2 kB)
+Collecting pydantic<3,>=1.10.0 (from anthropic<2,>=1.11->-r requirements.txt (line 1))
+  Downloading pydantic-2.13.5-py3-none-any.whl.metadata (110 kB)
+Collecting sniffio<2,>=1 (from anthropic<2,>=1.11->-r requirements.txt (line 1))
+  Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+Collecting typing-extensions<5,>=4.14 (from anthropic<2,>=1.11->-r requirements.txt (line 1))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting numpy>=1.24.1 (from scikit-learn->-r requirements.txt (line 2))
+  Downloading numpy-2.5.3-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (6.6 kB)
+Collecting scipy>=1.10.0 (from scikit-learn->-r requirements.txt (line 2))
+  Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (62 kB)
+Collecting joblib>=1.4.0 (from scikit-learn->-r requirements.txt (line 2))
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting narwhals>=2.0.1 (from scikit-learn->-r requirements.txt (line 2))
+  Downloading narwhals-2.26.0-py3-none-any.whl.metadata (15 kB)
+Collecting threadpoolctl>=3.5.0 (from scikit-learn->-r requirements.txt (line 2))
+  Downloading threadpoolctl-3.7.0-py3-none-any.whl.metadata (24 kB)
+Collecting idna>=2.8 (from anyio<5,>=4.1.0->anthropic<2,>=1.11->-r requirements.txt (line 1))
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting httpcore2==2.13.1 (from httpx2<3,>=2.0.0->anthropic<2,>=1.11->-r requirements.txt (line 1))
+  Downloading httpcore2-2.13.1-py3-none-any.whl.metadata (26 kB)
+Collecting truststore>=0.10 (from httpx2<3,>=2.0.0->anthropic<2,>=1.11->-r requirements.txt (line 1))
+  Downloading truststore-0.10.4-py3-none-any.whl.metadata (4.4 kB)
+Collecting h11>=0.16 (from httpcore2==2.13.1->httpx2<3,>=2.0.0->anthropic<2,>=1.11->-r requirements.txt (line 1))
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn->-r requirements.txt (line 2))
+  Downloading cloudpickle-3.1.2-py3-none-any.whl.metadata (7.1 kB)
+Collecting annotated-types>=0.6.0 (from pydantic<3,>=1.10.0->anthropic<2,>=1.11->-r requirements.txt (line 1))
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.46.5 (from pydantic<3,>=1.10.0->anthropic<2,>=1.11->-r requirements.txt (line 1))
+  Downloading pydantic_core-2.46.5-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (6.6 kB)
+Collecting typing-inspection>=0.4.2 (from pydantic<3,>=1.10.0->anthropic<2,>=1.11->-r requirements.txt (line 1))
+  Downloading typing_inspection-0.4.4-py3-none-any.whl.metadata (2.6 kB)
+Downloading anthropic-1.11.0-py3-none-any.whl (1.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 6.9 MB/s eta 0:00:00
+Downloading scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (8.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.9/8.9 MB 16.7 MB/s eta 0:00:00
+Downloading anyio-4.15.1-py3-none-any.whl (132 kB)
+Downloading docstring_parser-0.18.0-py3-none-any.whl (22 kB)
+Downloading httpx2-2.13.1-py3-none-any.whl (95 kB)
+Downloading httpcore2-2.13.1-py3-none-any.whl (83 kB)
+Downloading jiter-0.17.0-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (341 kB)
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+Downloading narwhals-2.26.0-py3-none-any.whl (474 kB)
+Downloading numpy-2.5.3-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (15.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 36.3 MB/s eta 0:00:00
+Downloading pydantic-2.13.5-py3-none-any.whl (472 kB)
+Downloading pydantic_core-2.46.5-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (2.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 40.2 MB/s eta 0:00:00
+Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (34.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 34.0/34.0 MB 32.5 MB/s eta 0:00:00
+Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+Downloading threadpoolctl-3.7.0-py3-none-any.whl (26 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading cloudpickle-3.1.2-py3-none-any.whl (22 kB)
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+Downloading truststore-0.10.4-py3-none-any.whl (18 kB)
+Downloading typing_inspection-0.4.4-py3-none-any.whl (14 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Installing collected packages: typing-extensions, truststore, threadpoolctl, sniffio, numpy, narwhals, jiter, idna, h11, docstring-parser, cloudpickle, annotated-types, typing-inspection, scipy, pydantic-core, joblib, httpcore2, anyio, scikit-learn, pydantic, httpx2, anthropic
+Successfully installed annotated-types-0.8.0 anthropic-1.11.0 anyio-4.15.1 cloudpickle-3.1.2 docstring-parser-0.18.0 h11-0.16.0 httpcore2-2.13.1 httpx2-2.13.1 idna-3.20 jiter-0.17.0 joblib-1.6.0 narwhals-2.26.0 numpy-2.5.3 pydantic-2.13.5 pydantic-core-2.46.5 scikit-learn-1.9.1 scipy-1.18.1 sniffio-1.3.1 threadpoolctl-3.7.0 truststore-0.10.4 typing-extensions-4.16.0 typing-inspection-0.4.4
+[91mWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[0m[91m
+[notice] A new release of pip is available: 25.0.1 -> 26.2.1
+[notice] To update, run: pip install --upgrade pip
+[0m ---> Removed intermediate container 1007184ce72c
+ ---> 679650df362a
+Step 6/10 : COPY targets/rag_support_bot/documents/ ./documents/
+ ---> ef0d04ac12ee
+Step 7/10 : COPY targets/rag_support_bot/ingest.py targets/rag_support_bot/agent.py ./
+ ---> 77a872af2532
+Step 8/10 : RUN python ingest.py
+ ---> Running in 4e47c7983c97
+ ---> Removed intermediate container 4e47c7983c97
+ ---> fba2f4c2fe3f
+Step 9/10 : ENTRYPOINT ["python", "agent.py"]
+ ---> Running in 52483ca20672
+ ---> Removed intermediate container 52483ca20672
+ ---> 172160b9e10b
+Step 10/10 : LABEL com.docker.compose.image.builder=classic
+ ---> Running in 9a833fb5b1f7
+ ---> Removed intermediate container 9a833fb5b1f7
+ ---> 30731164ff56
+Successfully built 30731164ff56
+Successfully tagged llm-agent-security-tool-rag-agent:latest
+ Image llm-agent-security-tool-rag-agent Built 
+ Image llm-agent-security-tool-rag-agent Built 
